@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f6feb" />
+    <meta
+      name="description"
+      content="Striedanie cvičenia a pauzy s hlasným signálom pri každej zmene a odpočtom posledných troch sekúnd."
+    />
+    <meta name="application-name" content="Časovač" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Časovač" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Časovač</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" data-phase="idle">
+      <header class="hero">
+        <p class="eyebrow">Intervaly</p>
+        <h1>Intervalový časovač</h1>
+        <p class="summary">
+          Striedanie cvičenia a pauzy s hlasným signálom pri každej zmene a odpočtom posledných troch sekúnd.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="section-label">Časovač</h2>
+        <div class="phase-row">
+          <span class="dot" aria-hidden="true"></span>
+          <p id="phase" class="phase" aria-live="polite">Pripravené</p>
+        </div>
+        <p id="time" class="time" role="timer">0:30</p>
+        <p id="meta" class="meta">8 kôl, spolu 5:10</p>
+        <div class="track" aria-hidden="true">
+          <div id="bar" class="bar"></div>
+        </div>
+        <div class="actions">
+          <button id="start" class="primary" type="button">Štart</button>
+          <div class="secondary-actions">
+            <button id="fullscreen" type="button">Celá obrazovka</button>
+            <button id="reset" type="button">Reset</button>
+            <button id="test" type="button">Test zvuku</button>
+          </div>
+        </div>
+        <p id="err" class="callout" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Nastavenie</h2>
+        <div id="presets" class="choice-grid" role="group" aria-label="Predvoľby"></div>
+        <div class="fields">
+          <label class="field">
+            <span>Cvičenie (s)</span>
+            <input id="work" type="number" inputmode="numeric" min="1" step="1" value="30" />
+          </label>
+          <label class="field">
+            <span>Pauza (s)</span>
+            <input id="rest" type="number" inputmode="numeric" min="0" step="1" value="10" />
+          </label>
+          <label class="field">
+            <span>Počet kôl</span>
+            <input id="rounds" type="number" inputmode="numeric" min="1" step="1" value="8" />
+          </label>
+        </div>
+        <button id="prep" class="switch-row" type="button" role="switch" aria-checked="true">
+          <span>5 sekúnd na prípravu pred štartom</span>
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+      </section>
+
+      <section class="card" aria-labelledby="sound-heading">
+        <h2 id="sound-heading">Zvuk</h2>
+        <div id="styles" class="choice-grid" role="group" aria-label="Štýl zvuku"></div>
+        <dl class="specs">
+          <div>
+            <dt>Píšťalka</dt>
+            <dd>ostré vysoké pípanie ako rozhodcovská píšťalka, najlepšie počuť v hluku</dd>
+          </div>
+          <div>
+            <dt>Bzučiak</dt>
+            <dd>hlboký drsný bzučiak ako v telocvični</dd>
+          </div>
+          <div>
+            <dt>Siréna</dt>
+            <dd>stúpajúci tón na cvičenie, klesajúci na pauzu</dd>
+          </div>
+          <div>
+            <dt>Jemný</dt>
+            <dd>pôvodné tichšie pípnutie</dd>
+          </div>
+        </dl>
+        <p class="note">
+          Po kliknutí na zvuk ho hneď počuješ. Cvičenie a pauza znejú vždy inak a posledné tri sekundy odtikávajú. Na iPhone vypni tichý režim prepínačom na boku a nechaj obrazovku zapnutú.
+        </p>
+        <p class="note">
+          Na plochu: Zdieľať → Pridať na plochu. Po prvom otvorení funguje časovač aj offline.
+        </p>
+      </section>
+    </main>
+
+    <div id="focus" class="focus" data-phase="idle" hidden>
+      <p id="f-phase" class="f-phase">Pripravené</p>
+      <p id="f-time" class="f-time" role="timer">0:30</p>
+      <p id="f-meta" class="f-meta">8 kôl</p>
+      <div class="f-track" aria-hidden="true"><div id="f-bar" class="f-bar"></div></div>
+      <p id="f-hint" class="f-hint">Ťukni pre štart</p>
+      <button id="close" type="button">Zavrieť</button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
